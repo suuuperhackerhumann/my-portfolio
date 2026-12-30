@@ -1441,5 +1441,27 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderPublicSite(getData());
 });
 </script>
+  <script>
+// Les nouveaux éléments s'ajoutent en haut
+adminAddItem = function(listKey){
+  const tab = ADMIN_TABS.find(t => t.key === listKey);
+  adminDraft[listKey] = adminDraft[listKey] || [];
+  adminDraft[listKey].unshift(deepClone(tab.empty));
+  renderAdminTabBody(tab);
+  const body = document.getElementById('adminBody');
+  body.scrollTop = 0;
+  body.querySelector('.admin-item-card input, .admin-item-card textarea')?.focus();
+};
+
+// Le bouton « Ajouter » passe au-dessus de la liste
+const afficherOnglet = renderAdminTabBody;
+renderAdminTabBody = function(tab){
+  afficherOnglet(tab);
+  if (tab.type !== 'list') return;
+  const bouton = document.querySelector('#adminBody .admin-add-btn');
+  bouton.style.marginBottom = '14px';
+  document.getElementById('adminBody').prepend(bouton);
+};
+</script>
 </body>
 </html>
