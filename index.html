@@ -176,6 +176,90 @@
   section ul li{ margin-bottom:10px; line-height:1.5; }
   #section-about p, #section-interests p{ line-height:1.7; color:var(--ink-soft); max-width:75ch; }
 
+  #pf-atouts,
+  #pf-engagement{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:12px;
+    list-style:none;
+    padding:0;
+  }
+  #pf-atouts li,
+  #pf-engagement li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:68px;
+    margin:0;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    background:var(--paper-alt);
+    box-shadow:var(--shadow-sm);
+    color:var(--ink);
+    transition:transform var(--dur-fast), box-shadow var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+  }
+  #pf-atouts li:hover,
+  #pf-engagement li:hover{
+    transform:translateY(-3px);
+    border-color:var(--gold);
+    box-shadow:var(--shadow-md);
+  }
+  #pf-atouts li i.field-icon,
+  #pf-engagement li i.field-icon{
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+    margin:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    color:var(--gold-bright);
+    box-shadow:var(--shadow-sm);
+  }
+  #pf-engagement li i.field-icon{
+    background:linear-gradient(135deg, var(--gold-deep), var(--gold));
+    color:var(--navy-950);
+  }
+  #pf-interests{
+    max-width:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  #pf-interests .interest-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:11px 15px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--paper-alt);
+    color:var(--ink);
+    box-shadow:var(--shadow-sm);
+    transition:transform var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+  }
+  #pf-interests .interest-chip:hover{
+    transform:translateY(-2px);
+    border-color:var(--gold);
+  }
+  #pf-interests .interest-chip i{
+    color:var(--gold-deep);
+  }
+  body.dark-mode #pf-atouts li,
+  body.dark-mode #pf-engagement li,
+  body.dark-mode #pf-interests .interest-chip{
+    background:#141d34;
+  }
+  @media (max-width:600px){
+    #pf-atouts,
+    #pf-engagement{
+      grid-template-columns:1fr;
+    }
+  }
+
   .projects a { display:block; text-decoration:none; color:inherit; }
   .projects a .card { cursor:pointer; position:relative; }
   .projects a .card::after { content:"\f35d"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; top:16px; right:18px; font-size:.85em; color:var(--gold-deep); opacity:.55; transition:opacity var(--dur-fast); }
@@ -808,8 +892,8 @@ function renderPublicSite(data){
 
   // Centres d'intérêt
   document.getElementById('pf-interests').innerHTML = data.interests.map(x =>
-    `<span><i class="fa-solid ${esc(x.icon)}"></i> ${esc(x.text)}</span>`
-  ).join(' &nbsp;|&nbsp; ');
+    `<span class="interest-chip"><i class="fa-solid ${esc(x.icon)}"></i>${esc(x.text)}</span>`
+  ).join('');
 
   // Footer
   document.getElementById('pf-footer').textContent = data.footer;
