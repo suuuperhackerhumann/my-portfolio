@@ -3,8 +3,8 @@
         "name": "Zanga Cheick Omar DIOURTE",
         "subtitle": "TECHNICIEN SUPÉRIEUR INFORMATIQUE - DÉVELOPPEUR D'APPLICATION",
         "nationalityBadge": "🇨🇮 Ivoirien",
-        "ageBadge": "19 ans",
-        "location": "Bingerville, Abidjan – Côte d'Ivoire",
+        "ageBadge": "20 ans",
+        "location": "Riviera-Abatta, Abidjan – Côte d'Ivoire",
         "phone": "+225 05 84 87 64 67",
         "email": "diourtecheick@gmail.com",
         "linkedin": "https://www.linkedin.com/in/zanga-cheick-omar-diourte-81a458221",
@@ -12,6 +12,11 @@
     },
     "about": "Je suis passionné par le développement et les technologies numériques. Rigoureux, créatif et toujours motivé, je cherche à contribuer à des projets innovants tout en renforçant mes compétences techniques.",
     "education": [
+        {
+            "period": "AOUT 2026 ",
+            "title": "CERTIFICAT IA GENERATIVE",
+            "school": "MICROSOFT LEARN ET MTN SKILLS ACADEMIE"
+        },
         {
             "period": "Juillet 2026",
             "title": "CERTIFICATION AI FOR ALL",
@@ -46,21 +51,16 @@
             "period": "2019 – 2020",
             "title": "BEPC",
             "school": "Lycée Garçons de Bingerville"
-        },
-        {
-            "period": "AOUT 2026 ",
-            "title": "CERTIFICAT IA GENERATIVE",
-            "school": "MICROSOFT LEARN ET MTN SKILLS ACADEMIE"
         }
     ],
     "skills": [
         {
             "icon": "fa-laptop-code",
-            "text": "Développement web : HTML, CSS, JavaScript, PHP"
+            "text": "Développement web : HTML, CSS, JavaScript, TypeScript, PHP, Laravel, Vue.js"
         },
         {
             "icon": "fa-gears",
-            "text": "Programmation : Python, Java, Algorithmique"
+            "text": "Programmation : Python, Java, Node.js, Algorithmique"
         },
         {
             "icon": "fa-database",
@@ -92,6 +92,11 @@
         }
     ],
     "experience": [
+        {
+            "period": "16 sept. – 31 déc. 2026",
+            "role": "Stage de soutenance – GARAGE KAGNAN",
+            "detail": "Thème : Développement d'une solution logicielle collaborative pour la centralisation des activités et la gestion multi-sites des ressources en milieu automobile."
+        },
         {
             "period": "Nov. 2025 – Fév. 2026",
             "role": "Stage de soutenance – NOVASYS CI",
@@ -239,6 +244,14 @@
         {
             "icon": "fa-microphone",
             "text": "Président du club de débat contradictoire au Lycée Garçons, Bingerville"
+        },
+        {
+            "icon": "fa-building",
+            "text": "Fondateur de CDSOLUTIONS"
+        },
+        {
+            "icon": "fa-users",
+            "text": "Membre fondateur de TRIADSOLUTION"
         }
     ],
     "interests": [

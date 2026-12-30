@@ -473,8 +473,8 @@ const FALLBACK_DEFAULT_DATA = {
     name: "Zanga Cheick Omar DIOURTE",
     subtitle: "TECHNICIEN SUPÉRIEUR INFORMATIQUE - DÉVELOPPEUR D'APPLICATION",
     nationalityBadge: "🇨🇮 Ivoirien",
-    ageBadge: "19 ans",
-    location: "Bingerville, Abidjan – Côte d'Ivoire",
+    ageBadge: "20 ans",
+    location: "Riviera-Abatta, Abidjan – Côte d'Ivoire",
     phone: "+225 05 84 87 64 67",
     email: "diourtecheick@gmail.com",
     linkedin: "https://www.linkedin.com/in/zanga-cheick-omar-diourte-81a458221",
@@ -482,6 +482,7 @@ const FALLBACK_DEFAULT_DATA = {
   },
   about: "Je suis passionné par le développement et les technologies numériques. Rigoureux, créatif et toujours motivé, je cherche à contribuer à des projets innovants tout en renforçant mes compétences techniques.",
   education: [
+    { period: "AOUT 2026", title: "CERTIFICAT IA GENERATIVE", school: "MICROSOFT LEARN ET MTN SKILLS ACADEMIE" },
     { period: "Juillet 2026", title: "CERTIFICATION AI FOR ALL", school: "Microsoft Learn / MTN Skills Academy" },
     { period: "Juillet 2026", title: "CERTIFICATION INTERNET FUNDAMENTALS", school: "GSMA / MTN Skills Academy" },
     { period: "2025 - 2026", title: "LICENCE 3 INFORMATIQUE GÉNIE LOGICIEL", school: "Atlantique International Business School (AIBS), Cocody Danga" },
@@ -491,8 +492,8 @@ const FALLBACK_DEFAULT_DATA = {
     { period: "2019 – 2020", title: "BEPC", school: "Lycée Garçons de Bingerville" }
   ],
   skills: [
-    { icon: "fa-laptop-code", text: "Développement web : HTML, CSS, JavaScript, PHP" },
-    { icon: "fa-gears", text: "Programmation : Python, Java, Algorithmique" },
+    { icon: "fa-laptop-code", text: "Développement web : HTML, CSS, JavaScript, TypeScript, PHP, Laravel, Vue.js" },
+    { icon: "fa-gears", text: "Programmation : Python, Java, Node.js, Algorithmique" },
     { icon: "fa-database", text: "Bases de données : MySQL" },
     { icon: "fa-desktop", text: "Bureautique : Word, Excel, PowerPoint, Internet" },
     { icon: "fa-satellite-dish", text: "Réseau informatique" },
@@ -500,6 +501,7 @@ const FALLBACK_DEFAULT_DATA = {
     { icon: "fa-globe", text: "Création de sites web dynamiques et responsives" }
   ],
   experience: [
+    { period: "16 sept. – 31 déc. 2026", role: "Stage de soutenance – GARAGE KAGNAN", detail: "Thème : Développement d'une solution logicielle collaborative pour la centralisation des activités et la gestion multi-sites des ressources en milieu automobile." },
     { period: "Nov. 2025 – Fév. 2026", role: "Stage de soutenance – NOVASYS CI", detail: "Thème : Développement d'un système d'automatisation de gestion des congés et absences." },
     { period: "Août 2024 – Sept. 2024", role: "Stage d'immersion professionnelle – NOVASYS CI", detail: "Projet : VOYAGES HUB – Création d'un site web pour l'achat en ligne des tickets de car voyageurs." },
     { period: "Poste antérieur", role: "Assistant gérant – Cyber café", detail: "Gestion technique des postes et support client." }
@@ -533,7 +535,9 @@ const FALLBACK_DEFAULT_DATA = {
   engagement: [
     { icon: "fa-star", text: "Membre fondateur de l'ONG LEADER'S HEART" },
     { icon: "fa-bullhorn", text: "Responsable communication de l'ONG LEADER'S HEART" },
-    { icon: "fa-microphone", text: "Président du club de débat contradictoire au Lycée Garçons, Bingerville" }
+    { icon: "fa-microphone", text: "Président du club de débat contradictoire au Lycée Garçons, Bingerville" },
+    { icon: "fa-building", text: "Fondateur de CDSOLUTIONS" },
+    { icon: "fa-users", text: "Membre fondateur de TRIADSOLUTION" }
   ],
   interests: [
     { icon: "fa-book", text: "Développement personnel & lecture" },
@@ -1399,10 +1403,12 @@ function adminAddItem(listKey){
     adminDraft[listKey].push(deepClone(tab.empty));
   }
   renderAdminTabBody(tab);
+  renderPublicSite(adminDraft);
 }
 function adminRemoveItem(listKey, idx){
   adminDraft[listKey].splice(idx, 1);
   renderAdminTabBody(ADMIN_TABS.find(t => t.key === listKey));
+  renderPublicSite(adminDraft);
 }
 function adminUploadPhoto(input){
   const file = input.files[0];
@@ -1420,6 +1426,7 @@ async function adminSave(){
   const btn = document.querySelector('.btn-save');
   if (btn){ btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...'; }
   const result = await saveData(adminDraft);
+  DEFAULT_DATA = deepClone(adminDraft);
   renderPublicSite(adminDraft);
   if (result.serverSaved){
     showMessage('Modifications enregistrées sur le serveur (data.json mis à jour) !', 'success');
