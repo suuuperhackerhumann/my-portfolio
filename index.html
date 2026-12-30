@@ -260,6 +260,99 @@
     }
   }
 
+  #pf-experience{
+    position:relative;
+    display:grid;
+    gap:16px;
+    list-style:none;
+    padding:0 0 0 26px;
+  }
+  #pf-experience::before{
+    content:"";
+    position:absolute;
+    left:8px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:linear-gradient(180deg, var(--gold), var(--line));
+  }
+  #pf-experience li{
+    position:relative;
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:18px;
+    min-height:92px;
+    margin:0;
+    padding:18px 20px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    background:var(--paper-alt);
+    box-shadow:var(--shadow-sm);
+    transition:transform var(--dur-fast), box-shadow var(--dur-fast), border-color var(--dur-fast);
+  }
+  #pf-experience li::before{
+    content:"";
+    position:absolute;
+    left:-24px;
+    top:24px;
+    width:12px;
+    height:12px;
+    border:3px solid var(--paper);
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 2px var(--gold-deep);
+  }
+  #pf-experience li:hover{
+    transform:translateX(4px);
+    border-color:var(--gold);
+    box-shadow:var(--shadow-md);
+  }
+  #pf-experience .experience-period{
+    align-self:start;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    min-height:32px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:var(--navy-900);
+    color:var(--gold-bright);
+    font-size:.78em;
+    font-weight:800;
+    text-align:center;
+  }
+  #pf-experience .experience-content{
+    min-width:0;
+  }
+  #pf-experience .experience-role{
+    display:block;
+    margin-bottom:6px;
+    color:var(--navy-900);
+    font-family:'Sora',sans-serif;
+    font-size:.98em;
+  }
+  #pf-experience .experience-detail{
+    display:block;
+    color:var(--ink-soft);
+    line-height:1.55;
+  }
+  body.dark-mode #pf-experience li{
+    background:#141d34;
+  }
+  body.dark-mode #pf-experience .experience-role{
+    color:var(--gold-bright);
+  }
+  @media (max-width:700px){
+    #pf-experience li{
+      grid-template-columns:1fr;
+      gap:10px;
+      padding:16px;
+    }
+    #pf-experience .experience-period{
+      justify-self:start;
+    }
+  }
+
   .projects a { display:block; text-decoration:none; color:inherit; }
   .projects a .card { cursor:pointer; position:relative; }
   .projects a .card::after { content:"\f35d"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; top:16px; right:18px; font-size:.85em; color:var(--gold-deep); opacity:.55; transition:opacity var(--dur-fast); }
@@ -860,7 +953,13 @@ function renderPublicSite(data){
 
   // Expériences
   document.getElementById('pf-experience').innerHTML = data.experience.map(x =>
-    `<li><b>${esc(x.period)} :</b> ${esc(x.role)}<br /><span>${esc(x.detail)}</span></li>`
+    `<li>
+      <span class="experience-period">${esc(x.period)}</span>
+      <div class="experience-content">
+        <b class="experience-role">${esc(x.role)}</b>
+        <span class="experience-detail">${esc(x.detail)}</span>
+      </div>
+    </li>`
   ).join('');
 
   // Projets
